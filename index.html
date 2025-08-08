@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Meta -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="The Treasuretto Vault — tools, playbooks & AI systems to resell like a pro. Start a free 2-day trial." />
+  <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>The Treasuretto Vault — Unlock The Vault</title>
+
+  <!-- Tailwind (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#0a0a0f',
+            gold: '#FFD700',
+            velvet: '#8B0000',
+          },
+          fontFamily: {
+            cinzel: ['Cinzel', 'serif'],
+            inter: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          boxShadow: {
+            goldring: '0 0 0 2px rgba(255,215,0,.25), 0 10px 30px rgba(255,215,0,.18)',
+          },
+          backgroundImage: {
+            'vault-grad': 'radial-gradient(1200px 800px at 20% -10%, rgba(139,0,0,.25), transparent 50%), radial-gradient(1000px 700px at 120% 10%, rgba(255,215,0,.10), transparent 40%), linear-gradient(180deg, #0a0a0f 0%, #06060a 100%)'
+          },
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts + Icons (allowed externals) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css" rel="stylesheet">
+
+  <style>
+    /* Gold shimmer sweep on the hero headline */
+    .shimmer { position: relative; }
+    .shimmer::after {
+      content:""; position:absolute; inset:0;
+      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.25) 10%, transparent 20%);
+      transform: skewX(-20deg) translateX(-120%); filter: blur(6px); pointer-events: none;
+      animation: shimmer 6.5s linear infinite;
+    }
+    @keyframes shimmer { to { transform: skewX(-20deg) translateX(120%); } }
+
+    /* Simple reveal effect */
+    .reveal { opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.in { opacity:1; transform:none; }
+
+    /* Testimonial slides */
+    .slide { opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s; }
+    .slide.active { opacity:1; transform:none; }
+
+    /* Prefer reduced motion disables shimmer & particles via JS, but keep CSS guard too */
+    @media (prefers-reduced-motion: reduce) {
+      .shimmer::after { display:none; }
+      .reveal { transition:none; }
+      .slide { transition:none; }
+    }
+  </style>
+</head>
+<body class="bg-bg text-white font-inter bg-vault-grad overflow-x-hidden">
+  <!-- Velvet micro-texture overlay (pure SVG, tiny) -->
+  <div class="fixed inset-0 pointer-events-none opacity-5 mix-blend-soft-light"
+       style="background-image:url('data:image/svg+xml;utf8,<?xml version=&quot;1.0&quot;?><svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><filter id=%22f%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/><feColorMatrix type=%22saturate%22 values=%220%22/><feComponentTransfer><feFuncA type=%22table%22 tableValues=%220 0 .5 0%22/></feComponentTransfer></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23f)%22 fill=%22%238B0000%22/></svg>'); background-size:400px 400px;"></div>
+
+  <!-- ================== NAV ================== -->
+  <nav id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <div class="mx-auto w-[92vw] max-w-[1200px]">
+      <div class="flex items-center justify-between gap-4 py-3">
+        <!-- Brand -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <span class="size-7 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFD700_0%,#f4e38f_40%,#c9a400_75%)] ring-2 ring-yellow-300/20 shadow-[0_0_0_2px_rgba(255,215,0,.1)]"></span>
+          <span class="font-cinzel text-[18px] font-extrabold tracking-wide bg-gradient-to-b from-white via-yellow-100 to-gold bg-clip-text text-transparent group-hover:drop-shadow-[0_8px_24px_rgba(255,215,0,.22)] transition">
+            Treasuretto&nbsp;Vault
+          </span>
+        </a>
+
+        <!-- Desktop menu -->
+        <div id="menu" class="hidden items-center gap-2 md:flex">
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#ai" class="nav-link">AI Tools</a>
+          <a href="#affiliates" class="nav-link">Affiliates</a>
+          <a href="#testimonials" class="nav-link">Success Stories</a>
+          <a href="#pricing"
+             class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-3.5 py-2.5 font-semibold text-bg shadow-goldring hover:shadow-[0_0_0_3px_rgba(255,215,0,.25),0_18px_45px_rgba(255,215,0,.25)] transition">
+            <i class="ri-key-2-line"></i> Get Started
+          </a>
+        </div>
+
+        <!-- Burger -->
+        <button id="burger" class="md:hidden inline-flex items-center justify-center rounded-lg border border-yellow-300/20 bg-white/0 px-3 py-2 text-yellow-200 hover:bg-yellow-300/10 transition" aria-label="Open menu">
+          <i class="ri-menu-3-line text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div id="drawer" class="pointer-events-none fixed inset-x-0 top-[56px] z-40 max-h-0 overflow-hidden border-t border-yellow-300/10 bg-[rgba(10,10,15,.96)] backdrop-blur-md transition-[max-height] duration-300 md:hidden">
+      <div class="mx-auto w-[92vw] max-w-[1200px] py-2">
+        <div class="flex flex-col">
+          <a href="#features" class="nav-item">Features</a>
+          <a href="#ai" class="nav-item">AI Tools</a>
+          <a href="#affiliates" class="nav-item">Affiliates</a>
+          <a href="#testimonials" class="nav-item">Success Stories</a>
+          <a href="#pricing" class="mt-1 inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-3.5 py-2.5 font-semibold text-bg shadow-goldring">
+            <i class="ri-key-2-line"></i> Get Started
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <!-- Spacer so content doesn't hide under fixed nav -->
+  <div class="h-[64px] md:h-[70px]"></div>
+
+  <!-- ================== HERO ================== -->
+  <header id="top" class="relative grid min-h-[100svh] place-items-center">
+    <!-- Particles -->
+    <canvas id="particles" class="absolute inset-0 z-0 opacity-35"></canvas>
+    <!-- Gold/velvet vignette -->
+    <div class="absolute inset-0 z-0 bg-[radial-gradient(1000px_600px_at_70%_-10%,rgba(255,215,0,.12),transparent_60%),radial-gradient(900px_700px_at_10%_110%,rgba(139,0,0,.22),transparent_60%)]"></div>
+
+    <div class="relative z-10 mx-auto w-[92vw] max-w-[1200px] py-10 text-center">
+      <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-gradient-to-r from-velvet/35 to-gold/15 px-3 py-1 text-[12px] text-yellow-50">
+        <i class="ri-shield-star-line"></i> Members-Only Platform for Vintage Resellers
+      </span>
+
+      <h1 class="shimmer mx-auto mt-4 max-w-[900px] bg-gradient-to-b from-white via-yellow-100 to-gold bg-clip-text font-cinzel text-transparent text-[36px] leading-tight sm:text-[52px] md:text-[68px]">
+        Unlock The Vault
+      </h1>
+
+      <p class="mx-auto mt-2 max-w-[820px] text-[14px] text-zinc-300 sm:text-[16px]">
+        Tools, playbooks & AI systems to resell like a pro.
+      </p>
+
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <a href="#pricing" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-4 py-3 font-extrabold text-bg shadow-goldring hover:shadow-[0_0_0_3px_rgba(255,215,0,.25),0_18px_45px_rgba(255,215,0,.25)] transition" data-track="hero_primary">
+          <i class="ri-rocket-line"></i> Start Free 2-Day Trial
+        </a>
+        <a href="#features" class="inline-flex items-center gap-2 rounded-xl border border-yellow-300/20 bg-yellow-300/5 px-4 py-3 font-extrabold text-gold hover:bg-yellow-300/10 transition" data-track="hero_secondary">
+          <i class="ri-eye-line"></i> See What’s Inside
+        </a>
+      </div>
+
+      <div class="mt-2 text-[12px] text-yellow-100/90">Then $15 first month, $25/mo after • Cancel anytime</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================== FEATURES ================== -->
+    <section id="features" class="reveal py-16">
+      <div class="mx-auto w-[92vw] max-w-[1200px]">
+        <div class="mb-6 flex items-end justify-between gap-4">
+          <h2 class="font-cinzel text-[26px] sm:text-[32px]">Vault Modules</h2>
+          <div class="text-sm text-zinc-300">Everything you need to dominate the reselling game.</div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- Card -->
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-truck-line"></i> Essential</span>
+            <h3 class="mt-2 text-[18px] font-semibold">Shipping Cheat Sheet</h3>
+            <p class="mt-1 text-sm text-zinc-300">Carrier comparisons, zones, and hacks that save you thousands per year, domestic & international.</p>
+          </article>
+
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-yellow-300/15 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-camera-3-line"></i> Pro Tool</span>
+            <h3 class="mt-2 text-[18px] font-semibold">Photography + Styling Vault</h3>
+            <p class="mt-1 text-sm text-zinc-300">Lighting setups and styling frameworks that make your items sell 3× faster.</p>
+          </article>
+
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-search-eye-line"></i> Exclusive</span>
+            <h3 class="mt-2 text-[18px] font-semibold">Fake Check Reference Center</h3>
+            <p class="mt-1 text-sm text-zinc-300">Side-by-side tells, tags, and materials library for quick authentication.</p>
+          </article>
+
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-flashlight-line"></i> Weekly</span>
+            <h3 class="mt-2 text-[18px] font-semibold">Weekly Trends + Drops</h3>
+            <p class="mt-1 text-sm text-zinc-300">Real-time signals of what’s moving so you source smarter and list faster.</p>
+          </article>
+
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-file-edit-line"></i> Templates</span>
+            <h3 class="mt-2 text-[18px] font-semibold">Listing Templates Library</h3>
+            <p class="mt-1 text-sm text-zinc-300">High-converting, platform-specific templates with proven copy blocks.</p>
+          </article>
+
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-compass-3-line"></i> Sourcing</span>
+            <h3 class="mt-2 text-[18px] font-semibold">Ultimate Sourcing Vault</h3>
+            <p class="mt-1 text-sm text-zinc-300">Decision trees and negotiating scripts for bins, rag houses, and wholesale.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== PRICING + TESTIMONIALS ================== -->
+    <section id="pricing" class="reveal py-16">
+      <div class="mx-auto grid w-[92vw] max-w-[1200px] gap-5 lg:grid-cols-[1.2fr_.8fr]">
+        <!-- Pricing Card -->
+        <div class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/10 to-velvet/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,.45)]">
+          <div class="mb-4 flex items-end justify-between">
+            <h2 class="font-cinzel text-[26px] sm:text-[32px]">Join The Vault</h2>
+            <div class="text-sm text-zinc-300">Glowing, gold-tier access. Cancel anytime.</div>
+          </div>
+
+          <div class="grid gap-2">
+            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> Free 2-day trial — explore everything</div>
+            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> First month only <span class="opacity-70 line-through">$25</span> <strong class="ml-1 text-white">$15</strong></div>
+            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> Then $25/mo — lock in access & updates</div>
+            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> 10+ AI tools, 50+ spreadsheets, weekly intel</div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-end gap-3">
+            <div class="bg-gradient-to-b from-white to-gold bg-clip-text font-cinzel text-transparent text-[44px] leading-[.9]">$15</div>
+            <div class="text-sm text-zinc-300">first month • then $25/mo</div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap gap-3">
+            <a href="#cta-final" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-4 py-3 font-extrabold text-bg shadow-goldring hover:shadow-[0_0_0_3px_rgba(255,215,0,.25),0_18px_45px_rgba(255,215,0,.25)] transition" data-track="pricing_primary">
+              <i class="ri-key-2-line"></i> Start Free 2-Day Trial
+            </a>
+            <a href="#ai" class="inline-flex items-center gap-2 rounded-xl border border-yellow-300/20 bg-yellow-300/5 px-4 py-3 font-extrabold text-gold hover:bg-yellow-300/10 transition" data-track="pricing_secondary">
+              <i class="ri-cpu-line"></i> Explore AI Tools
+            </a>
+          </div>
+        </div>
+
+        <!-- Testimonials Slider -->
+        <div id="testimonials" class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-6">
+          <div class="slide active">
+            <div class="text-gold text-lg tracking-wider">★★★★★</div>
+            <p class="mt-2">“I doubled sell-through in 30 days. The photo & pricing playbooks are legit.”</p>
+            <div class="text-sm text-zinc-300 mt-1">— Casey M., Vintage Seller</div>
+          </div>
+          <div class="slide">
+            <div class="text-gold text-lg tracking-wider">★★★★★</div>
+            <p class="mt-2">“The weekly trends saved me from dead stock and pointed me to heat.”</p>
+            <div class="text-sm text-zinc-300 mt-1">— Jules M., Grailed/Depop</div>
+          </div>
+          <div class="slide">
+            <div class="text-gold text-lg tracking-wider">★★★★★</div>
+            <p class="mt-2">“Fake Check Center alone is worth it. Closed 3 deals I would’ve passed on.”</p>
+            <div class="text-sm text-zinc-300 mt-1">— Ren A., Rag House Buyer</div>
+          </div>
+          <div class="slide">
+            <div class="text-gold text-lg tracking-wider">★★★★★</div>
+            <p class="mt-2">“Title Genius + templates are cheat codes. Listings rank and convert.”</p>
+            <div class="text-sm text-zinc-300 mt-1">— Ty L., eBay Power Seller</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== AI TOOLS ================== -->
+    <section id="ai" class="reveal py-16">
+      <div class="mx-auto w-[92vw] max-w-[1200px]">
+        <div class="mb-6 flex items-end justify-between">
+          <h2 class="font-cinzel text-[26px] sm:text-[32px]">Built-In AI Tools</h2>
+          <div class="text-sm text-zinc-300">Operate faster than everyone else.</div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <!-- tool -->
+          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+            <i class="ri-lightbulb-flash-line text-2xl text-gold"></i>
+            <div><h4 class="text-[16px] font-semibold">Title Genius</h4><p class="text-sm text-zinc-300">SEO titles tuned to buyer intent across platforms.</p></div>
+          </div>
+          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+            <i class="ri-funds-box-line text-2xl text-gold"></i>
+            <div><h4 class="text-[16px] font-semibold">Price Predictor</h4><p class="text-sm text-zinc-300">Comps, seasonality, momentum → price windows.</p></div>
+          </div>
+          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+            <i class="ri-chat-voice-ai-line text-2xl text-gold"></i>
+            <div><h4 class="text-[16px] font-semibold">Negotiation Scripts</h4><p class="text-sm text-zinc-300">DM templates that nudge buyers & close offers.</p></div>
+          </div>
+          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+            <i class="ri-bar-chart-2-line text-2xl text-gold"></i>
+            <div><h4 class="text-[16px] font-semibold">Trend Radar</h4><p class="text-sm text-zinc-300">Signals on what’s heating up so you source with confidence.</p></div>
+          </div>
+          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+            <i class="ri-layout-2-line text-2xl text-gold"></i>
+            <div><h4 class="text-[16px] font-semibold">Listing Templates</h4><p class="text-sm text-zinc-300">Copy blocks & photo prompts per marketplace.</p></div>
+          </div>
+          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+            <i class="ri-archive-drawer-line text-2xl text-gold"></i>
+            <div><h4 class="text-[16px] font-semibold">Inventory Sheets</h4><p class="text-sm text-zinc-300">50+ spreadsheets for costs, margin, & velocity.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== AFFILIATE CTA ================== -->
+    <section id="affiliates" class="reveal py-16">
+      <div class="mx-auto w-[92vw] max-w-[1200px]">
+        <div class="grid gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-velvet/20 to-velvet/10 p-6 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
+          <h2 class="font-cinzel text-[26px] sm:text-[32px] m-0">Affiliate Program</h2>
+          <p class="text-sm text-zinc-300">Earn <strong class="text-yellow-200">30% recurring</strong> on every referral — stacked monthly.</p>
+          <a href="#cta-final" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-4 py-3 font-extrabold text-bg shadow-goldring w-fit">
+            <i class="ri-hand-coin-line"></i> Become an Affiliate
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================== FINAL CTA ================== -->
+    <section id="cta-final" class="reveal py-16">
+      <div class="mx-auto w-[92vw] max-w-[1200px]">
+        <div class="text-center rounded-2xl border border-yellow-300/25 bg-gradient-to-b from-gold/10 to-velvet/20 p-10 shadow-[0_20px_70px_rgba(255,215,0,.10)]">
+          <h2 class="font-cinzel text-[26px] sm:text-[32px] mb-2">Unlock The Vault Now</h2>
+          <div class="text-sm text-zinc-300 mb-4">Join a premium, members-only club built by resellers for resellers.</div>
+          <a href="#pricing" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-5 py-3.5 font-extrabold text-bg shadow-goldring text-[16px]" data-track="final_primary">
+            <i class="ri-key-line"></i> Start Free 2-Day Trial
+          </a>
+          <div class="mt-2 text-[12px] text-yellow-100/90">Then $15 first month, $25/mo after • Cancel anytime</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================== FOOTER ================== -->
+  <footer class="py-10">
+    <div class="mx-auto flex w-[92vw] max-w-[1200px] flex-wrap items-center justify-between gap-3 text-[13px] text-zinc-300">
+      <div class="flex items-center gap-2">
+        <span class="size-6 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFD700_0%,#f4e38f_40%,#c9a400_75%)] ring-2 ring-yellow-300/20"></span>
+        <strong>Treasuretto Vault</strong>
+      </div>
+      <nav class="flex flex-wrap gap-3">
+        <a href="#features" class="hover:text-gold">Features</a>
+        <a href="#ai" class="hover:text-gold">AI Tools</a>
+        <a href="#affiliates" class="hover:text-gold">Affiliates</a>
+        <a href="#testimonials" class="hover:text-gold">Success Stories</a>
+        <a href="#pricing" class="hover:text-gold">Get Started</a>
+      </nav>
+      <div>© <span id="year"></span> Treasuretto. Built for Resellers by Resellers.</div>
+    </div>
+  </footer>
+
+  <!-- ================== SCRIPTS ================== -->
+  <script>
+    // Utilities
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+
+    // Year
+    qs('#year').textContent = new Date().getFullYear();
+
+    // ===== Nav wiring =====
+    const nav = qs('#nav');
+    const burger = qs('#burger');
+    const drawer = qs('#drawer');
+    const desktopLinks = qsa('.nav-link');
+    const mobileLinks  = qsa('#drawer a[href^="#"]');
+    const targets = desktopLinks.map(a => qs(a.getAttribute('href'))).filter(Boolean);
+
+    // Inject nav link classes + underline
+    document.querySelectorAll('.nav-link').forEach(a=>{
+      a.classList.add('relative','px-3','py-2','text-sm','font-semibold','text-yellow-200/80','hover:text-gold','transition');
+      const span = document.createElement('span');
+      span.className = 'pointer-events-none absolute inset-x-2 -bottom-[2px] h-[2px] scale-x-0 bg-gradient-to-r from-yellow-200 via-gold to-yellow-200 opacity-90 transition-transform duration-300';
+      a.appendChild(span);
+    });
+    // Mobile items
+    document.querySelectorAll('.nav-item').forEach(a=>{
+      a.classList.add('rounded-lg','px-3.5','py-2.5','text-[15px]','font-semibold','text-yellow-100/90','hover:bg-yellow-300/10','border','border-yellow-300/10','transition');
+    });
+
+    // Active link highlight + nav background on scroll
+    const activate = () => {
+      const y = scrollY + 90;
+      let active = -1;
+      targets.forEach((sec,i)=>{
+        if(!sec) return;
+        const t = sec.offsetTop, b = t + sec.offsetHeight;
+        if (y >= t && y < b) active = i;
+      });
+      desktopLinks.forEach((a,i)=>{
+        const underline = a.querySelector('span');
+        const isActive = i === active;
+        a.classList.toggle('text-gold', isActive);
+        a.classList.toggle('text-yellow-200/80', !isActive);
+        if(underline) underline.style.transform = `scaleX(${isActive?1:0})`;
+      });
+    };
+    const onScroll = () => {
+      const scrolled = window.scrollY > 8;
+      nav.className = `fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled
+        ? 'backdrop-blur-md bg-[rgba(10,10,15,.78)] border-b border-yellow-300/15 shadow-[0_4px_24px_rgba(0,0,0,.45)]'
+        : 'bg-transparent'
+      }`;
+      activate();
+    };
+    window.addEventListener('scroll', onScroll, {passive:true});
+    window.addEventListener('load', onScroll);
+
+    // Smooth scroll with offset
+    function hookLinks(links){
+      links.forEach(a=>{
+        a.addEventListener('click', e=>{
+          const id = a.getAttribute('href');
+          if(!id || id === '#' || !id.startsWith('#')) return;
+          const el = qs(id);
+          if(!el) return;
+          e.preventDefault();
+          const top = el.getBoundingClientRect().top + scrollY - 72;
+          window.scrollTo({top, behavior:'smooth'});
+          if (drawerOpen) setDrawer(false);
+        });
+      });
+    }
+    hookLinks(desktopLinks);
+    hookLinks(mobileLinks);
+
+    // Drawer
+    let drawerOpen = false;
+    function setDrawer(open){
+      drawerOpen = open;
+      drawer.style.maxHeight = open ? '320px' : '0px';
+      drawer.style.pointerEvents = open ? 'auto' : 'none';
+    }
+    burger?.addEventListener('click', ()=> setDrawer(!drawerOpen));
+    window.addEventListener('resize', ()=> { if (innerWidth >= 768 && drawerOpen) setDrawer(false); }, {passive:true});
+
+    // ===== Intersection reveal =====
+    const io = new IntersectionObserver((entries)=>{
+      for(const e of entries){
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      }
+    }, {threshold:.12});
+    qsa('.reveal').forEach(el=>io.observe(el));
+
+    // ===== Testimonials slider =====
+    (function slider(){
+      const slides = qsa('#testimonials .slide');
+      if(!slides.length) return;
+      let i = 0;
+      setInterval(()=>{
+        slides[i].classList.remove('active');
+        i = (i+1) % slides.length;
+        slides[i].classList.add('active');
+      }, 4200);
+    })();
+
+    // ===== Lightweight gold particle effect =====
+    (function particles(){
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = qs('#particles');
+      if(!canvas || reduce) return;
+      const ctx = canvas.getContext('2d', {alpha:true});
+      let w = canvas.width = innerWidth;
+      let h = canvas.height = innerHeight;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr,dpr);
+
+      const N = Math.min(48, Math.round(w*h/60000));
+      const dots = Array.from({length:N}, ()=>({
+        x: Math.random()*w,
+        y: Math.random()*h,
+        r: Math.random()*1.6 + .5,
+        vx: (Math.random()-.5)*0.12,
+        vy: (Math.random()-.5)*0.12,
+        a: Math.random()*Math.PI*2
+      }));
+
+      function tick(){
+        ctx.clearRect(0,0,w,h);
+        for(const p of dots){
+          p.x+=p.vx; p.y+=p.vy; p.a+=0.01;
+          if(p.x<-5) p.x=w+5; if(p.x>w+5) p.x=-5;
+          if(p.y<-5) p.y=h+5; if(p.y>h+5) p.y=-5;
+
+          ctx.save(); ctx.translate(p.x,p.y);
+          const g = ctx.createRadialGradient(0,0,0, 0,0, p.r*3);
+          g.addColorStop(0, `rgba(255,215,0,${0.75 + 0.25*Math.sin(p.a)})`);
+          g.addColorStop(1, 'rgba(255,215,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(0,0,p.r*3,0,Math.PI*2); ctx.fill();
+          ctx.restore();
+        }
+        req = requestAnimationFrame(tick);
+      }
+      let req = requestAnimationFrame(tick);
+
+      addEventListener('resize', ()=>{
+        w = innerWidth; h = innerHeight;
+        canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      }, {passive:true});
+    })();
+
+    // Micro tracking (replace with real analytics)
+    qsa('[data-track]').forEach(el=> el.addEventListener('click', ()=> console.log('click', el.dataset.track)));
+  </script>
+</body>
+</html>
