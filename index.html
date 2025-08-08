@@ -1,560 +1,465 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Meta -->
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="The Treasuretto Vault — tools, playbooks & AI systems to resell like a pro. Start a free 2-day trial." />
   <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
-  <meta http-equiv="x-dns-prefetch-control" content="on">
-  <link rel="dns-prefetch" href="//fonts.googleapis.com">
-  <link rel="dns-prefetch" href="//fonts.gstatic.com">
   <meta name="theme-color" content="#0a0a0f" />
   <title>The Treasuretto Vault — Unlock The Vault</title>
 
-  <!-- Tailwind (CDN for now; see notes at bottom for compiled production CSS) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            bg: '#0a0a0f',
-            gold: '#FFD700',
-            velvet: '#8B0000',
-          },
-          fontFamily: {
-            cinzel: ['Cinzel', 'serif'],
-            inter: ['Inter', 'ui-sans-serif', 'system-ui'],
-          },
-          boxShadow: {
-            goldring: '0 0 0 2px rgba(255,215,0,.25), 0 10px 30px rgba(255,215,0,.18)',
-          },
-          backgroundImage: {
-            'vault-grad': 'radial-gradient(1200px 800px at 20% -10%, rgba(139,0,0,.25), transparent 50%), radial-gradient(1000px 700px at 120% 10%, rgba(255,215,0,.10), transparent 40%), linear-gradient(180deg, #0a0a0f 0%, #06060a 100%)'
-          },
-        }
-      }
-    }
-  </script>
-
-  <!-- Fonts + Icons (allowed externals) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.2.0/remixicon.min.css" rel="stylesheet">
+  <!-- Optional heading font (Cinzel). Comment OUT for absolute fastest load. -->
+  <!-- <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap" rel="stylesheet"> -->
 
   <style>
-    /* Gold shimmer sweep on the hero headline */
-    .shimmer { position: relative; }
-    .shimmer::after {
-      content:""; position:absolute; inset:0;
-      background: linear-gradient(120deg, transparent 0%, rgba(255,255,255,.25) 10%, transparent 20%);
-      transform: skewX(-20deg) translateX(-120%); filter: blur(6px); pointer-events: none;
-      animation: shimmer 6.5s linear infinite;
+    :root{
+      --bg:#0a0a0f; --bg2:#12121a;
+      --gold:#FFD700; --gold-2:#c9a400;
+      --velvet:#8B0000;
+      --txt:#fff; --muted:#b8b8c0;
+      --radius:16px;
     }
-    @keyframes shimmer { to { transform: skewX(-20deg) translateX(120%); } }
+    /* Reset (tiny) */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--txt);
+      background:
+        radial-gradient(800px 520px at 20% -10%, rgba(139,0,0,.22), transparent 55%),
+        radial-gradient(680px 520px at 120% 10%, rgba(255,215,0,.09), transparent 40%),
+        linear-gradient(180deg, #0a0a0f 0%, #06060a 100%);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+    }
+    h1,h2{font-family: Cinzel, Georgia, 'Times New Roman', serif;}
+    img{max-width:100%; display:block}
+    a{color:inherit; text-decoration:none}
 
-    /* Reveal */
-    .reveal { opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease; }
-    .reveal.in { opacity:1; transform:none; }
+    /* Micro velvet texture (SVG, tiny) */
+    .velvet{
+      position:fixed; inset:0; pointer-events:none; opacity:.05; mix-blend-mode:soft-light;
+      background-image:url("data:image/svg+xml;utf8,<?xml version='1.0'?><svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/><feComponentTransfer><feFuncA type='table' tableValues='0 0 .5 0'/></feComponentTransfer></filter><rect width='100%' height='100%' filter='url(%23f)' fill='%238B0000'/></svg>");
+      background-size:400px 400px;
+    }
 
-    /* Slides */
-    .slide { opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s; }
-    .slide.active { opacity:1; transform:none; }
+    .wrap{width:min(100%, 94vw); max-width:1040px; margin-inline:auto}
 
-    /* Render fast: skip offscreen work */
-    .cv { content-visibility: auto; contain-intrinsic-size: 1px 1000px; }
+    /* Nav (mobile-first, no blur) */
+    .nav{position:fixed; inset:0 auto auto 0; width:100%; z-index:50; transition:background .2s ease, box-shadow .2s ease, border-color .2s ease}
+    .nav__in{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 0}
+    .brand{display:flex; align-items:center; gap:10px}
+    .logo{width:26px; height:26px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, var(--gold) 0%, #f4e38f 40%, var(--gold-2) 75%);
+      box-shadow:0 0 0 2px rgba(255,215,0,.12) inset, 0 0 0 1px rgba(0,0,0,.35);
+    }
+    .brand__name{font-weight:800; letter-spacing:.3px; font-size:16px}
+    .nav.solid{background:rgba(10,10,15,.95); border-bottom:1px solid rgba(255,215,0,.14); box-shadow:0 4px 18px rgba(0,0,0,.45)}
+    .menu{display:none; align-items:center; gap:6px}
+    .menu a{padding:8px 10px; border-radius:10px; color:#f6f2d0b3; font-weight:600; font-size:13px}
+    .menu a.active, .menu a:hover{color:var(--gold); background:rgba(255,215,0,.06)}
+    .cta-nav{display:inline-flex; align-items:center; gap:8px; padding:9px 12px; border-radius:12px; font-weight:800; font-size:13px; color:#0a0a0f; background:linear-gradient(135deg, var(--gold), #f7e889); box-shadow:0 0 0 2px rgba(255,215,0,.22)}
+    .burger{display:inline-flex; align-items:center; justify-content:center; padding:8px 10px; border-radius:10px; border:1px solid rgba(255,215,0,.16); color:#f7eeb8}
+    @media (min-width:840px){ .menu{display:flex} .burger{display:none} }
 
-    /* Motion safety */
-    @media (prefers-reduced-motion: reduce) {
-      .shimmer::after { display:none; }
-      .reveal { transition:none; }
-      .slide { transition:none; }
+    /* Mobile drawer */
+    .drawer{position:fixed; left:0; right:0; top:56px; z-index:40; max-height:0; overflow:hidden; pointer-events:none;
+      background:rgba(10,10,15,.98); border-top:1px solid rgba(255,215,0,.12); transition:max-height .25s ease}
+    .drawer.open{max-height:280px; pointer-events:auto}
+    .drawer a{display:block; padding:12px 14px; border:1px solid rgba(255,215,0,.10); border-radius:10px; margin:6px 0; color:#fffdc9; font-weight:650; font-size:14px}
+    .drawer a:hover{background:rgba(255,215,0,.10)}
+
+    .spacer{height:60px}
+
+    /* Hero */
+    header.hero{position:relative; display:grid; place-items:center; min-height:100svh}
+    .hero__content{text-align:center; padding:18px 0}
+    .eyebrow{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid rgba(255,215,0,.18); background:linear-gradient(90deg, rgba(139,0,0,.35), rgba(255,215,0,.12)); font-size:12px; color:#ffeead}
+    h1.hero__title{margin:14px 0 8px; font-size: clamp(32px, 9vw, 48px); line-height:1.05;
+      background:linear-gradient(180deg, #fff, #f8eaa3 25%, var(--gold) 55%, #b08800 85%);
+      -webkit-background-clip:text; background-clip:text; color:transparent; position:relative}
+    /* Very light shimmer; removed on low-end via JS */
+    .shimmer::after{content:""; position:absolute; inset:0;
+      background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.22) 10%, transparent 20%);
+      transform:skewX(-20deg) translateX(-120%); filter:blur(5px); animation:shimmer 7s linear infinite}
+    @keyframes shimmer{to{transform:skewX(-20deg) translateX(120%)}}
+    .sub{color:var(--muted); font-size:14px}
+    .ctas{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-top:16px}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:12px 14px; border-radius:12px; font-weight:800; font-size:14px; border:1px solid transparent}
+    .btn--gold{color:#111; background:linear-gradient(135deg, var(--gold), #f7e889); box-shadow:0 0 0 2px rgba(255,215,0,.22)}
+    .btn--ghost{color:var(--gold); background:rgba(255,215,0,.06); border-color:rgba(255,215,0,.16)}
+
+    /* Sections (mobile first) */
+    section{padding:56px 0}
+    .head{display:flex; align-items:end; justify-content:space-between; gap:10px; margin-bottom:18px}
+    .title{font-size:22px}
+    .muted{color:var(--muted); font-size:13px}
+
+    /* Grid cards */
+    .grid{display:grid; gap:12px}
+    @media (min-width:640px){ .grid--3{grid-template-columns:repeat(2,1fr)} }
+    @media (min-width:960px){ .grid--3{grid-template-columns:repeat(3,1fr)} }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,215,0,.05), rgba(139,0,0,.06));
+      border:1px solid rgba(255,215,0,.16); border-radius:var(--radius); padding:16px;
+      transition:transform .16s ease, border-color .16s ease;
+      /* Cheaper paints on mobile: no drop shadows; add on desktop only */
+      box-shadow:none;
+    }
+    @media (min-width:960px){
+      .card:hover{transform:translateY(-3px); border-color:rgba(255,215,0,.32); box-shadow:0 12px 30px rgba(255,215,0,.10)}
+    }
+    .pill{display:inline-flex; align-items:center; gap:6px; padding:6px 10px; border-radius:999px; font-size:12px; color:#ffd;
+      background:rgba(139,0,0,.30); border:1px solid rgba(255,215,0,.18)}
+
+    /* Pricing */
+    .pricing{display:grid; gap:14px}
+    @media (min-width:980px){ .pricing{grid-template-columns:1.1fr .9fr} }
+    .price-card{
+      padding:18px; border-radius:18px; border:1px solid rgba(255,215,0,.18);
+      background:
+        radial-gradient(300px 200px at 20% 0%, rgba(255,215,0,.12), transparent 60%),
+        radial-gradient(320px 200px at 80% 110%, rgba(139,0,0,.16), transparent 60%),
+        linear-gradient(180deg, rgba(255,215,0,.06), rgba(139,0,0,.06));
+    }
+    .price-main{font-family:Cinzel, Georgia, serif; font-size:40px; line-height:.9;
+      background:linear-gradient(180deg, #fff, var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .check{display:flex; align-items:center; gap:8px; font-size:14px; color:#efe6b2}
+    .strike{opacity:.75; text-decoration:line-through}
+    .stack{display:grid; gap:8px; margin:12px 0}
+
+    /* Testimonials */
+    .slider{border:1px solid rgba(255,215,0,.16); border-radius:18px; padding:16px; background:linear-gradient(180deg, rgba(255,215,0,.05), rgba(139,0,0,.06))}
+    .slide{opacity:0; transform:translateY(6px); transition:opacity .4s ease, transform .4s ease}
+    .slide.active{opacity:1; transform:none}
+
+    /* Affiliate + Final CTA */
+    .cta{
+      text-align:center; padding:44px 16px; border-radius:20px;
+      border:1px solid rgba(255,215,0,.22);
+      background:linear-gradient(180deg, rgba(255,215,0,.09), rgba(139,0,0,.16))
+    }
+
+    /* Footer */
+    footer{padding:28px 0 40px; color:var(--muted); font-size:12px}
+    .foot{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap}
+
+    /* Reveal & content-visibility */
+    .reveal{opacity:0; transform:translateY(10px); transition:opacity .55s ease, transform .55s ease}
+    .reveal.in{opacity:1; transform:none}
+    .cv{content-visibility:auto; contain-intrinsic-size:1px 1000px}
+
+    /* Reduce motion: disable shimmer/animations */
+    @media (prefers-reduced-motion:reduce){
+      .shimmer::after{display:none}
+      .reveal{transition:none}
+      .slide{transition:none}
     }
   </style>
 </head>
-<body class="bg-bg text-white font-inter bg-vault-grad overflow-x-hidden">
-  <!-- Velvet micro-texture overlay (tiny SVG) -->
-  <div class="fixed inset-0 pointer-events-none opacity-5 mix-blend-soft-light"
-       style="background-image:url('data:image/svg+xml;utf8,<?xml version=&quot;1.0&quot;?><svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><filter id=%22f%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/><feColorMatrix type=%22saturate%22 values=%220%22/><feComponentTransfer><feFuncA type=%22table%22 tableValues=%220 0 .5 0%22/></feComponentTransfer></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23f)%22 fill=%22%238B0000%22/></svg>'); background-size:400px 400px;"></div>
+<body>
+  <div class="velvet" aria-hidden="true"></div>
 
-  <!-- ================== NAV ================== -->
-  <nav id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 will-change-transform">
-    <div class="mx-auto w-[92vw] max-w-[1200px]">
-      <div class="flex items-center justify-between gap-4 py-3">
-        <!-- Brand -->
-        <a href="#top" class="flex items-center gap-3 group">
-          <span class="size-7 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFD700_0%,#f4e38f_40%,#c9a400_75%)] ring-2 ring-yellow-300/20 shadow-[0_0_0_2px_rgba(255,215,0,.1)]"></span>
-          <span class="font-cinzel text-[18px] font-extrabold tracking-wide bg-gradient-to-b from-white via-yellow-100 to-gold bg-clip-text text-transparent group-hover:drop-shadow-[0_8px_24px_rgba(255,215,0,.22)] transition">
-            Treasuretto&nbsp;Vault
-          </span>
-        </a>
+  <!-- Inline SVG icons (no external icon CDN) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-key" viewBox="0 0 24 24"><path fill="currentColor" d="M14 3a5 5 0 0 0-4.58 7.06L2 17.5V21h3.5l1.79-1.79h2.12V17.1l1.8-1.8A5 5 0 1 0 14 3m0 2a3 3 0 1 1 0 6a3 3 0 0 1 0-6"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path fill="currentColor" d="M5 14s1.5-4.5 6-9c4.5-4.5 9-6 9-6s-1.5 4.5-6 9c-4.5 4.5-9 6-9 6Zm3 3l3 3l-2 1l-4-4l1-2l2 2Z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path fill="currentColor" d="M12 5c-7 0-10 7-10 7s3 7 10 7s10-7 10-7s-3-7-10-7Zm0 11a4 4 0 1 1 0-8a4 4 0 0 1 0 8Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.2L4.8 12l-1.4 1.4L9 19l12-12l-1.4-1.4z"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.48 2 2 5.13 2 9s4.48 7 10 7s10-3.13 10-7s-4.48-7-10-7Z"/></symbol>
+  </svg>
 
-        <!-- Desktop menu -->
-        <div id="menu" class="hidden items-center gap-2 md:flex">
-          <a href="#features" class="nav-link">Features</a>
-          <a href="#ai" class="nav-link">AI Tools</a>
-          <a href="#affiliates" class="nav-link">Affiliates</a>
-          <a href="#testimonials" class="nav-link">Success Stories</a>
-          <a href="#pricing"
-             class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-3.5 py-2.5 font-semibold text-bg shadow-goldring hover:shadow-[0_0_0_3px_rgba(255,215,0,.25),0_18px_45px_rgba(255,215,0,.25)] transition">
-            <i class="ri-key-2-line"></i> Get Started
-          </a>
-        </div>
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="wrap nav__in">
+      <a href="#top" class="brand">
+        <span class="logo" aria-hidden="true"></span>
+        <strong class="brand__name">Treasuretto&nbsp;Vault</strong>
+      </a>
 
-        <!-- Burger -->
-        <button id="burger" class="md:hidden inline-flex items-center justify-center rounded-lg border border-yellow-300/20 bg-white/0 px-3 py-2 text-yellow-200 hover:bg-yellow-300/10 transition" aria-label="Open menu">
-          <i class="ri-menu-3-line text-xl"></i>
-        </button>
+      <div class="menu" id="menu">
+        <a href="#features">Features</a>
+        <a href="#ai">AI Tools</a>
+        <a href="#affiliates">Affiliates</a>
+        <a href="#testimonials">Success Stories</a>
+        <a href="#pricing" class="cta-nav"><svg width="16" height="16"><use href="#i-key"/></svg> Get Started</a>
       </div>
+
+      <button class="burger" id="burger" aria-label="Open menu">☰</button>
     </div>
 
-    <!-- Mobile drawer -->
-    <div id="drawer" class="pointer-events-none fixed inset-x-0 top-[56px] z-40 max-h-0 overflow-hidden border-t border-yellow-300/10 bg-[rgba(10,10,15,.96)] backdrop-blur-md transition-[max-height] duration-300 md:hidden will-change-auto">
-      <div class="mx-auto w-[92vw] max-w-[1200px] py-2">
-        <div class="flex flex-col">
-          <a href="#features" class="nav-item">Features</a>
-          <a href="#ai" class="nav-item">AI Tools</a>
-          <a href="#affiliates" class="nav-item">Affiliates</a>
-          <a href="#testimonials" class="nav-item">Success Stories</a>
-          <a href="#pricing" class="mt-1 inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-3.5 py-2.5 font-semibold text-bg shadow-goldring">
-            <i class="ri-key-2-line"></i> Get Started
-          </a>
-        </div>
+    <!-- mobile drawer -->
+    <div class="drawer" id="drawer">
+      <div class="wrap" style="padding:10px 0">
+        <a href="#features">Features</a>
+        <a href="#ai">AI Tools</a>
+        <a href="#affiliates">Affiliates</a>
+        <a href="#testimonials">Success Stories</a>
+        <a href="#pricing"><svg width="16" height="16" style="vertical-align:-2px"><use href="#i-key"/></svg> Get Started</a>
       </div>
     </div>
   </nav>
-  <!-- Spacer so content doesn't hide under fixed nav -->
-  <div class="h-[64px] md:h-[70px]"></div>
+  <div class="spacer" aria-hidden="true"></div>
 
-  <!-- ================== HERO ================== -->
-  <header id="top" class="relative grid min-h-[100svh] place-items-center">
-    <!-- Particles -->
-    <canvas id="particles" class="absolute inset-0 z-0 opacity-35 will-change-transform"></canvas>
-    <!-- Gold/velvet vignette -->
-    <div class="absolute inset-0 z-0 bg-[radial-gradient(1000px_600px_at_70%_-10%,rgba(255,215,0,.12),transparent_60%),radial-gradient(900px_700px_at_10%_110%,rgba(139,0,0,.22),transparent_60%)]"></div>
+  <!-- HERO -->
+  <header id="top" class="hero">
+    <div class="wrap hero__content">
+      <span class="eyebrow"><svg width="16" height="16" style="vertical-align:-3px" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12c5.16-1.26 9-6.45 9-12V5l-9-4Zm0 2.18L19 6v5c0 4.66-3.08 9.03-7 10.3C8.08 20.03 5 15.66 5 11V6l7-2.82ZM7 11h10c0 3.87-2.69 7.44-6 8.54C9.69 18.44 7 14.87 7 11Z"/></svg> Members-Only Platform for Vintage Resellers</span>
+      <h1 class="hero__title shimmer">Unlock The Vault</h1>
+      <p class="sub">Tools, playbooks &amp; AI systems to resell like a pro.</p>
 
-    <div class="relative z-10 mx-auto w-[92vw] max-w-[1200px] py-10 text-center">
-      <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-gradient-to-r from-velvet/35 to-gold/15 px-3 py-1 text-[12px] text-yellow-50">
-        <i class="ri-shield-star-line"></i> Members-Only Platform for Vintage Resellers
-      </span>
-
-      <h1 class="shimmer mx-auto mt-4 max-w-[900px] bg-gradient-to-b from-white via-yellow-100 to-gold bg-clip-text font-cinzel text-transparent text-[36px] leading-tight sm:text-[52px] md:text-[68px]">
-        Unlock The Vault
-      </h1>
-
-      <p class="mx-auto mt-2 max-w-[820px] text-[14px] text-zinc-300 sm:text-[16px]">
-        Tools, playbooks & AI systems to resell like a pro.
-      </p>
-
-      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
-        <a href="#pricing" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-4 py-3 font-extrabold text-bg shadow-goldring hover:shadow-[0_0_0_3px_rgba(255,215,0,.25),0_18px_45px_rgba(255,215,0,.25)] transition" data-track="hero_primary">
-          <i class="ri-rocket-line"></i> Start Free 2-Day Trial
-        </a>
-        <a href="#features" class="inline-flex items-center gap-2 rounded-xl border border-yellow-300/20 bg-yellow-300/5 px-4 py-3 font-extrabold text-gold hover:bg-yellow-300/10 transition" data-track="hero_secondary">
-          <i class="ri-eye-line"></i> See What’s Inside
-        </a>
+      <div class="ctas">
+        <a href="#pricing" class="btn btn--gold"><svg width="16" height="16"><use href="#i-rocket"/></svg> Start Free 2-Day Trial</a>
+        <a href="#features" class="btn btn--ghost"><svg width="16" height="16"><use href="#i-eye"/></svg> See What’s Inside</a>
       </div>
-
-      <div class="mt-2 text-[12px] text-yellow-100/90">Then $15 first month, $25/mo after • Cancel anytime</div>
+      <div class="sub" style="margin-top:8px; color:#eedea0;">Then $15 first month, $25/mo after • Cancel anytime</div>
     </div>
   </header>
 
   <main>
-    <!-- ================== FEATURES ================== -->
-    <section id="features" class="reveal cv py-16">
-      <div class="mx-auto w-[92vw] max-w-[1200px]">
-        <div class="mb-6 flex items-end justify-between gap-4">
-          <h2 class="font-cinzel text-[26px] sm:text-[32px]">Vault Modules</h2>
-          <div class="text-sm text-zinc-300">Everything you need to dominate the reselling game.</div>
+    <!-- FEATURES -->
+    <section id="features" class="reveal cv">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="title">Vault Modules</h2>
+          <div class="muted">Everything you need to dominate the reselling game.</div>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- 6 feature cards -->
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
-            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-truck-line"></i> Essential</span>
-            <h3 class="mt-2 text-[18px] font-semibold">Shipping Cheat Sheet</h3>
-            <p class="mt-1 text-sm text-zinc-300">Carrier comparisons, zones, and hacks that save you thousands per year, domestic & international.</p>
+        <div class="grid grid--3">
+          <article class="card">
+            <span class="pill"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-check"/></svg> Essential</span>
+            <h3 style="margin:8px 0 4px; font-size:18px">Shipping Cheat Sheet</h3>
+            <p class="muted">Carrier comparisons, zones, and hacks that save you thousands per year, domestic &amp; international.</p>
           </article>
-
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
-            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-yellow-300/15 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-camera-3-line"></i> Pro Tool</span>
-            <h3 class="mt-2 text-[18px] font-semibold">Photography + Styling Vault</h3>
-            <p class="mt-1 text-sm text-zinc-300">Lighting setups and styling frameworks that make your items sell 3× faster.</p>
+          <article class="card">
+            <span class="pill" style="background:rgba(255,215,0,.15)"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-check"/></svg> Pro Tool</span>
+            <h3 style="margin:8px 0 4px; font-size:18px">Photography + Styling Vault</h3>
+            <p class="muted">Lighting setups and styling frameworks that make your items sell 3× faster.</p>
           </article>
-
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
-            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-search-eye-line"></i> Exclusive</span>
-            <h3 class="mt-2 text-[18px] font-semibold">Fake Check Reference Center</h3>
-            <p class="mt-1 text-sm text-zinc-300">Side-by-side tells, tags, and materials library for quick authentication.</p>
+          <article class="card">
+            <span class="pill"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-check"/></svg> Exclusive</span>
+            <h3 style="margin:8px 0 4px; font-size:18px">Fake Check Reference Center</h3>
+            <p class="muted">Side-by-side tells, tags, and materials library for quick authentication.</p>
           </article>
-
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
-            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-flashlight-line"></i> Weekly</span>
-            <h3 class="mt-2 text-[18px] font-semibold">Weekly Trends + Drops</h3>
-            <p class="mt-1 text-sm text-zinc-300">Real-time signals of what’s moving so you source smarter and list faster.</p>
+          <article class="card">
+            <span class="pill"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-check"/></svg> Weekly</span>
+            <h3 style="margin:8px 0 4px; font-size:18px">Weekly Trends + Drops</h3>
+            <p class="muted">Real-time signals of what’s moving so you source smarter and list faster.</p>
           </article>
-
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
-            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-file-edit-line"></i> Templates</span>
-            <h3 class="mt-2 text-[18px] font-semibold">Listing Templates Library</h3>
-            <p class="mt-1 text-sm text-zinc-300">High-converting, platform-specific templates with proven copy blocks.</p>
+          <article class="card">
+            <span class="pill"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-check"/></svg> Templates</span>
+            <h3 style="margin:8px 0 4px; font-size:18px">Listing Templates Library</h3>
+            <p class="muted">High-converting, platform-specific templates with proven copy blocks.</p>
           </article>
-
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
-            <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-compass-3-line"></i> Sourcing</span>
-            <h3 class="mt-2 text-[18px] font-semibold">Ultimate Sourcing Vault</h3>
-            <p class="mt-1 text-sm text-zinc-300">Decision trees and negotiating scripts for bins, rag houses, and wholesale.</p>
+          <article class="card">
+            <span class="pill"><svg width="16" height="16" style="vertical-align:-3px"><use href="#i-check"/></svg> Sourcing</span>
+            <h3 style="margin:8px 0 4px; font-size:18px">Ultimate Sourcing Vault</h3>
+            <p class="muted">Decision trees and negotiating scripts for bins, rag houses, and wholesale.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================== PRICING + TESTIMONIALS ================== -->
-    <section id="pricing" class="reveal cv py-16">
-      <div class="mx-auto grid w-[92vw] max-w-[1200px] gap-5 lg:grid-cols-[1.2fr_.8fr]">
-        <!-- Pricing Card -->
-        <div class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/10 to-velvet/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,.45)]">
-          <div class="mb-4 flex items-end justify-between">
-            <h2 class="font-cinzel text-[26px] sm:text-[32px]">Join The Vault</h2>
-            <div class="text-sm text-zinc-300">Glowing, gold-tier access. Cancel anytime.</div>
+    <!-- PRICING + TESTIMONIALS -->
+    <section id="pricing" class="reveal cv">
+      <div class="wrap pricing">
+        <div class="price-card">
+          <div class="head" style="margin-bottom:10px">
+            <h2 class="title">Join The Vault</h2>
+            <div class="muted">Gold-tier access. Cancel anytime.</div>
           </div>
-
-          <div class="grid gap-2">
-            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> Free 2-day trial — explore everything</div>
-            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> First month only <span class="opacity-70 line-through">$25</span> <strong class="ml-1 text-white">$15</strong></div>
-            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> Then $25/mo — lock in access & updates</div>
-            <div class="flex items-center gap-2 text-sm text-yellow-100"><i class="ri-check-double-line text-emerald-400 text-lg"></i> 10+ AI tools, 50+ spreadsheets, weekly intel</div>
+          <div class="stack">
+            <div class="check"><svg width="16" height="16"><use href="#i-check"/></svg> Free 2-day trial — explore everything</div>
+            <div class="check"><svg width="16" height="16"><use href="#i-check"/></svg> First month only <span class="strike">$25</span> <strong style="margin-left:6px; color:#fff">$15</strong></div>
+            <div class="check"><svg width="16" height="16"><use href="#i-check"/></svg> Then $25/mo — lock in access & updates</div>
+            <div class="check"><svg width="16" height="16"><use href="#i-check"/></svg> 10+ AI tools, 50+ spreadsheets, weekly intel</div>
           </div>
-
-          <div class="mt-4 flex flex-wrap items-end gap-3">
-            <div class="bg-gradient-to-b from-white to-gold bg-clip-text font-cinzel text-transparent text-[44px] leading-[.9]">$15</div>
-            <div class="text-sm text-zinc-300">first month • then $25/mo</div>
+          <div style="display:flex; align-items:end; gap:10px; margin:12px 0 6px">
+            <div class="price-main">$15</div>
+            <div class="muted">first month • then $25/mo</div>
           </div>
-
-          <div class="mt-4 flex flex-wrap gap-3">
-            <a href="#cta-final" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-4 py-3 font-extrabold text-bg shadow-goldring hover:shadow-[0_0_0_3px_rgba(255,215,0,.25),0_18px_45px_rgba(255,215,0,.25)] transition" data-track="pricing_primary">
-              <i class="ri-key-2-line"></i> Start Free 2-Day Trial
-            </a>
-            <a href="#ai" class="inline-flex items-center gap-2 rounded-xl border border-yellow-300/20 bg-yellow-300/5 px-4 py-3 font-extrabold text-gold hover:bg-yellow-300/10 transition" data-track="pricing_secondary">
-              <i class="ri-cpu-line"></i> Explore AI Tools
-            </a>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <a href="#cta-final" class="btn btn--gold"><svg width="16" height="16"><use href="#i-key"/></svg> Start Free 2-Day Trial</a>
+            <a href="#ai" class="btn btn--ghost"><svg width="16" height="16"><use href="#i-coin"/></svg> Explore AI Tools</a>
           </div>
         </div>
 
-        <!-- Testimonials Slider (lazy-start) -->
-        <div id="testimonials" class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-6">
+        <div class="slider" id="testimonials">
           <div class="slide active">
-            <div class="text-gold text-lg tracking-wider">★★★★★</div>
-            <p class="mt-2">“I doubled sell-through in 30 days. The photo & pricing playbooks are legit.”</p>
-            <div class="text-sm text-zinc-300 mt-1">— Casey M., Vintage Seller</div>
+            <div style="color:var(--gold); letter-spacing:2px">★★★★★</div>
+            <p style="margin:8px 0 4px">“I doubled sell-through in 30 days. The photo & pricing playbooks are legit.”</p>
+            <div class="muted">— Casey M., Vintage Seller</div>
           </div>
           <div class="slide">
-            <div class="text-gold text-lg tracking-wider">★★★★★</div>
-            <p class="mt-2">“The weekly trends saved me from dead stock and pointed me to heat.”</p>
-            <div class="text-sm text-zinc-300 mt-1">— Jules M., Grailed/Depop</div>
+            <div style="color:var(--gold); letter-spacing:2px">★★★★★</div>
+            <p style="margin:8px 0 4px">“The weekly trends saved me from dead stock and pointed me to heat.”</p>
+            <div class="muted">— Jules M., Grailed/Depop</div>
           </div>
           <div class="slide">
-            <div class="text-gold text-lg tracking-wider">★★★★★</div>
-            <p class="mt-2">“Fake Check Center alone is worth it. Closed 3 deals I would’ve passed on.”</p>
-            <div class="text-sm text-zinc-300 mt-1">— Ren A., Rag House Buyer</div>
+            <div style="color:var(--gold); letter-spacing:2px">★★★★★</div>
+            <p style="margin:8px 0 4px">“Fake Check Center alone is worth it. Closed 3 deals I would’ve passed on.”</p>
+            <div class="muted">— Ren A., Rag House Buyer</div>
           </div>
           <div class="slide">
-            <div class="text-gold text-lg tracking-wider">★★★★★</div>
-            <p class="mt-2">“Title Genius + templates are cheat codes. Listings rank and convert.”</p>
-            <div class="text-sm text-zinc-300 mt-1">— Ty L., eBay Power Seller</div>
+            <div style="color:var(--gold); letter-spacing:2px">★★★★★</div>
+            <p style="margin:8px 0 4px">“Title Genius + templates are cheat codes. Listings rank and convert.”</p>
+            <div class="muted">— Ty L., eBay Power Seller</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================== AI TOOLS ================== -->
-    <section id="ai" class="reveal cv py-16">
-      <div class="mx-auto w-[92vw] max-w-[1200px]">
-        <div class="mb-6 flex items-end justify-between">
-          <h2 class="font-cinzel text-[26px] sm:text-[32px]">Built-In AI Tools</h2>
-          <div class="text-sm text-zinc-300">Operate faster than everyone else.</div>
+    <!-- AI TOOLS -->
+    <section id="ai" class="reveal cv">
+      <div class="wrap">
+        <div class="head">
+          <h2 class="title">Built-In AI Tools</h2>
+          <div class="muted">Operate faster than everyone else.</div>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-            <i class="ri-lightbulb-flash-line text-2xl text-gold"></i>
-            <div><h4 class="text-[16px] font-semibold">Title Genius</h4><p class="text-sm text-zinc-300">SEO titles tuned to buyer intent across platforms.</p></div>
-          </div>
-          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-            <i class="ri-funds-box-line text-2xl text-gold"></i>
-            <div><h4 class="text-[16px] font-semibold">Price Predictor</h4><p class="text-sm text-zinc-300">Comps, seasonality, momentum → price windows.</p></div>
-          </div>
-          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-            <i class="ri-chat-voice-ai-line text-2xl text-gold"></i>
-            <div><h4 class="text-[16px] font-semibold">Negotiation Scripts</h4><p class="text-sm text-zinc-300">DM templates that nudge buyers & close offers.</p></div>
-          </div>
-          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-            <i class="ri-bar-chart-2-line text-2xl text-gold"></i>
-            <div><h4 class="text-[16px] font-semibold">Trend Radar</h4><p class="text-sm text-zinc-300">Signals on what’s heating up so you source with confidence.</p></div>
-          </div>
-          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-            <i class="ri-layout-2-line text-2xl text-gold"></i>
-            <div><h4 class="text-[16px] font-semibold">Listing Templates</h4><p class="text-sm text-zinc-300">Copy blocks & photo prompts per marketplace.</p></div>
-          </div>
-          <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-            <i class="ri-archive-drawer-line text-2xl text-gold"></i>
-            <div><h4 class="text-[16px] font-semibold">Inventory Sheets</h4><p class="text-sm text-zinc-300">50+ spreadsheets for costs, margin, & velocity.</p></div>
-          </div>
+        <div class="grid grid--3">
+          <article class="card"><h3 style="margin:0 0 6px; font-size:16px">Title Genius</h3><p class="muted">SEO titles tuned to buyer intent across platforms.</p></article>
+          <article class="card"><h3 style="margin:0 0 6px; font-size:16px">Price Predictor</h3><p class="muted">Comps, seasonality, momentum → price windows.</p></article>
+          <article class="card"><h3 style="margin:0 0 6px; font-size:16px">Negotiation Scripts</h3><p class="muted">DM templates that nudge buyers & close offers.</p></article>
+          <article class="card"><h3 style="margin:0 0 6px; font-size:16px">Trend Radar</h3><p class="muted">Signals on what’s heating up so you source with confidence.</p></article>
+          <article class="card"><h3 style="margin:0 0 6px; font-size:16px">Listing Templates</h3><p class="muted">Copy blocks & photo prompts per marketplace.</p></article>
+          <article class="card"><h3 style="margin:0 0 6px; font-size:16px">Inventory Sheets</h3><p class="muted">50+ spreadsheets for costs, margin, & velocity.</p></article>
         </div>
       </div>
     </section>
 
-    <!-- ================== AFFILIATE CTA ================== -->
-    <section id="affiliates" class="reveal cv py-16">
-      <div class="mx-auto w-[92vw] max-w-[1200px]">
-        <div class="grid gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-velvet/20 to-velvet/10 p-6 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
-          <h2 class="font-cinzel text-[26px] sm:text-[32px] m-0">Affiliate Program</h2>
-          <p class="text-sm text-zinc-300">Earn <strong class="text-yellow-200">30% recurring</strong> on every referral — stacked monthly.</p>
-          <a href="#cta-final" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-4 py-3 font-extrabold text-bg shadow-goldring w-fit">
-            <i class="ri-hand-coin-line"></i> Become an Affiliate
-          </a>
+    <!-- AFFILIATE -->
+    <section id="affiliates" class="reveal cv">
+      <div class="wrap">
+        <div class="cta" style="text-align:left">
+          <h2 class="title" style="margin:0 0 6px">Affiliate Program</h2>
+          <p class="muted" style="margin:0 0 12px">Earn <strong style="color:#ffdf66">30% recurring</strong> on every referral — stacked monthly.</p>
+          <a href="#cta-final" class="btn btn--gold"><svg width="16" height="16"><use href="#i-coin"/></svg> Become an Affiliate</a>
         </div>
       </div>
     </section>
 
-    <!-- ================== FINAL CTA ================== -->
-    <section id="cta-final" class="reveal cv py-16">
-      <div class="mx-auto w-[92vw] max-w-[1200px]">
-        <div class="text-center rounded-2xl border border-yellow-300/25 bg-gradient-to-b from-gold/10 to-velvet/20 p-10 shadow-[0_20px_70px_rgba(255,215,0,.10)]">
-          <h2 class="font-cinzel text-[26px] sm:text-[32px] mb-2">Unlock The Vault Now</h2>
-          <div class="text-sm text-zinc-300 mb-4">Join a premium, members-only club built by resellers for resellers.</div>
-          <a href="#pricing" class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-tr from-gold to-yellow-200 px-5 py-3.5 font-extrabold text-bg shadow-goldring text-[16px]" data-track="final_primary">
-            <i class="ri-key-line"></i> Start Free 2-Day Trial
-          </a>
-          <div class="mt-2 text-[12px] text-yellow-100/90">Then $15 first month, $25/mo after • Cancel anytime</div>
+    <!-- FINAL CTA -->
+    <section id="cta-final" class="reveal cv">
+      <div class="wrap">
+        <div class="cta" style="text-align:center">
+          <h2 class="title" style="margin:0 0 8px">Unlock The Vault Now</h2>
+          <div class="muted" style="margin-bottom:14px">Join a premium, members-only club built by resellers for resellers.</div>
+          <a href="#pricing" class="btn btn--gold"><svg width="16" height="16"><use href="#i-key"/></svg> Start Free 2-Day Trial</a>
+          <div class="muted" style="margin-top:8px; font-size:12px">Then $15 first month, $25/mo after • Cancel anytime</div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================== FOOTER ================== -->
-  <footer class="py-10">
-    <div class="mx-auto flex w-[92vw] max-w-[1200px] flex-wrap items-center justify-between gap-3 text-[13px] text-zinc-300">
-      <div class="flex items-center gap-2">
-        <span class="size-6 rounded-full bg-[radial-gradient(circle_at_30%_30%,#FFD700_0%,#f4e38f_40%,#c9a400_75%)] ring-2 ring-yellow-300/20"></span>
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap foot">
+      <div style="display:flex; align-items:center; gap:8px">
+        <span class="logo" aria-hidden="true" style="width:22px; height:22px"></span>
         <strong>Treasuretto Vault</strong>
       </div>
-      <nav class="flex flex-wrap gap-3">
-        <a href="#features" class="hover:text-gold">Features</a>
-        <a href="#ai" class="hover:text-gold">AI Tools</a>
-        <a href="#affiliates" class="hover:text-gold">Affiliates</a>
-        <a href="#testimonials" class="hover:text-gold">Success Stories</a>
-        <a href="#pricing" class="hover:text-gold">Get Started</a>
+      <nav style="display:flex; gap:10px; flex-wrap:wrap">
+        <a href="#features">Features</a>
+        <a href="#ai">AI Tools</a>
+        <a href="#affiliates">Affiliates</a>
+        <a href="#testimonials">Success Stories</a>
+        <a href="#pricing">Get Started</a>
       </nav>
       <div>© <span id="year"></span> Treasuretto. Built for Resellers by Resellers.</div>
     </div>
   </footer>
 
-  <!-- ================== SCRIPTS ================== -->
   <script>
-    // Utils
+    // Small helpers
     const qs = s => document.querySelector(s);
     const qsa = s => Array.from(document.querySelectorAll(s));
-    const conn = navigator.connection || navigator.webkitConnection || navigator.mozConnection;
-    const saveData = !!(conn && conn.saveData);
 
     // Year
     qs('#year').textContent = new Date().getFullYear();
 
-    // ===== Nav wiring =====
+    // Save-Data / device capability guards
+    const conn = navigator.connection || navigator.webkitConnection || navigator.mozConnection;
+    const saveData = !!(conn && conn.saveData);
+    const lowMem = (navigator.deviceMemory && navigator.deviceMemory <= 4);
+    const lowCPU = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+    const narrow = matchMedia('(max-width: 640px)').matches;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const HEAVY_OK = !(saveData || lowMem || lowCPU || reduce);
+
+    // NAV: solid after scroll; mobile has no blur (cheaper)
     const nav = qs('#nav');
-    const burger = qs('#burger');
-    const drawer = qs('#drawer');
-    const desktopLinks = qsa('.nav-link');
-    const mobileLinks  = qsa('#drawer a[href^="#"]');
-    const targets = desktopLinks.map(a => qs(a.getAttribute('href'))).filter(Boolean);
-
-    // Inject nav link classes + underline
-    document.querySelectorAll('.nav-link').forEach(a=>{
-      a.classList.add('relative','px-3','py-2','text-sm','font-semibold','text-yellow-200/80','hover:text-gold','transition');
-      const span = document.createElement('span');
-      span.className = 'pointer-events-none absolute inset-x-2 -bottom-[2px] h-[2px] scale-x-0 bg-gradient-to-r from-yellow-200 via-gold to-yellow-200 opacity-90 transition-transform duration-300';
-      a.appendChild(span);
-    });
-    // Mobile items
-    document.querySelectorAll('.nav-item').forEach(a=>{
-      a.classList.add('rounded-lg','px-3.5','py-2.5','text-[15px]','font-semibold','text-yellow-100/90','hover:bg-yellow-300/10','border','border-yellow-300/10','transition');
-    });
-
-    // Active link highlight + nav background on scroll
-    const activate = () => {
+    const onScroll = () => {
+      nav.classList.toggle('solid', scrollY > 8);
+      // Active link highlight
+      const links = qsa('.menu a:not(.cta-nav)');
+      const secs = links.map(a => qs(a.getAttribute('href'))).filter(Boolean);
       const y = scrollY + 90;
       let active = -1;
-      targets.forEach((sec,i)=>{
-        if(!sec) return;
-        const t = sec.offsetTop, b = t + sec.offsetHeight;
-        if (y >= t && y < b) active = i;
-      });
-      desktopLinks.forEach((a,i)=>{
-        const underline = a.querySelector('span');
-        const isActive = i === active;
-        a.classList.toggle('text-gold', isActive);
-        a.classList.toggle('text-yellow-200/80', !isActive);
-        if(underline) underline.style.transform = `scaleX(${isActive?1:0})`;
-      });
+      secs.forEach((sec,i)=>{ const t=sec.offsetTop, b=t+sec.offsetHeight; if(y>=t && y<b) active=i; });
+      links.forEach((a,i)=>a.classList.toggle('active', i===active));
     };
-    const onScroll = () => {
-      const scrolled = window.scrollY > 8;
-      nav.className = `fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-        ? 'backdrop-blur-md bg-[rgba(10,10,15,.78)] border-b border-yellow-300/15 shadow-[0_4px_24px_rgba(0,0,0,.45)]'
-        : 'bg-transparent'
-      }`;
-      activate();
-    };
-    window.addEventListener('scroll', onScroll, {passive:true});
-    window.addEventListener('load', onScroll);
+    addEventListener('scroll', onScroll, {passive:true});
+    addEventListener('load', onScroll);
+
+    // Mobile drawer
+    const burger = qs('#burger');
+    const drawer = qs('#drawer');
+    let open = false;
+    function setDrawer(state){ open = state; drawer.classList.toggle('open', open); }
+    burger?.addEventListener('click', ()=> setDrawer(!open));
+    addEventListener('resize', ()=> { if(innerWidth>=840 && open) setDrawer(false); }, {passive:true});
 
     // Smooth scroll with offset
-    function hookLinks(links){
-      links.forEach(a=>{
+    function hookLinks(scope){
+      qsa(`${scope} a[href^="#"]`).forEach(a=>{
         a.addEventListener('click', e=>{
           const id = a.getAttribute('href');
-          if(!id || id === '#' || !id.startsWith('#')) return;
-          const el = qs(id);
-          if(!el) return;
+          if(!id || id === '#') return;
+          const el = qs(id); if(!el) return;
           e.preventDefault();
-          const top = el.getBoundingClientRect().top + scrollY - 72;
-          window.scrollTo({top, behavior:'smooth'});
-          if (drawerOpen) setDrawer(false);
+          const top = el.getBoundingClientRect().top + scrollY - 70;
+          scrollTo({top, behavior:'smooth'});
+          if(scope === '#drawer') setDrawer(false);
         });
       });
     }
-    hookLinks(desktopLinks);
-    hookLinks(mobileLinks);
+    hookLinks('#menu'); hookLinks('#drawer');
 
-    // Drawer
-    let drawerOpen = false;
-    function setDrawer(open){
-      drawerOpen = open;
-      drawer.style.maxHeight = open ? '320px' : '0px';
-      drawer.style.pointerEvents = open ? 'auto' : 'none';
-    }
-    burger?.addEventListener('click', ()=> setDrawer(!drawerOpen));
-    // Throttled resize
-    let rz; window.addEventListener('resize', ()=>{
-      clearTimeout(rz); rz = setTimeout(()=> {
-        if (innerWidth >= 768 && drawerOpen) setDrawer(false);
-      }, 120);
-    }, {passive:true});
-
-    // ===== Intersection reveal =====
+    // Reveal on view (lazy)
     const io = new IntersectionObserver((entries)=>{
-      for(const e of entries){
-        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-      }
-    }, {threshold:.12});
+      for(const e of entries){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }
+    }, {threshold:.15});
     qsa('.reveal').forEach(el=>io.observe(el));
 
-    // ===== Testimonials slider (lazy start when visible) =====
-    (function sliderLazy(){
-      const box = qs('#testimonials');
-      if(!box) return;
-      const slides = qsa('#testimonials .slide');
-      let started = false, i = 0, id = null;
-      const rot = () => {
-        slides[i].classList.remove('active');
-        i = (i+1) % slides.length;
-        slides[i].classList.add('active');
-      };
-      const obs = new IntersectionObserver((entries)=>{
-        if (entries[0].isIntersecting && !started){
+    // Testimonials slider: lazy-start only when visible; pause on tab hidden
+    (function(){
+      const box = qs('#testimonials'); if(!box) return;
+      const slides = qsa('#testimonials .slide'); let i=0, id=null, started=false;
+      const rot = ()=>{ slides[i].classList.remove('active'); i=(i+1)%slides.length; slides[i].classList.add('active'); };
+      const obs = new IntersectionObserver((e)=>{
+        if(e[0].isIntersecting && !started){
           started = true;
           id = setInterval(rot, 4200);
           obs.disconnect();
         }
       }, {threshold:.2});
       obs.observe(box);
-      document.addEventListener('visibilitychange', ()=>{
-        if (!started) return;
-        if (document.hidden && id){ clearInterval(id); id = null; }
-        else if (!document.hidden && !id){ id = setInterval(rot, 4200); }
+      document.addEventListener('visibilitychange', ()=> {
+        if(!started) return;
+        if(document.hidden && id){ clearInterval(id); id=null; }
+        else if(!document.hidden && !id){ id=setInterval(rot,4200); }
       });
     })();
 
-    // ===== Lightweight gold particles (ultra-lean + adaptive) =====
-    (function particles(){
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const canvas = qs('#particles');
-      if(!canvas || reduce) return;
-
-      // Only start when hero is actually in view, then keep running
-      let started = false, req = null;
-      const startParticles = () => {
-        if (started) return; started = true;
-
-        const ctx = canvas.getContext('2d', {alpha:true});
-        let w = canvas.clientWidth, h = canvas.clientHeight;
-        const dprRaw = (window.devicePixelRatio || 1);
-        // Cap DPR for battery/thermal (esp. iPhone Pros) and low-end Androids
-        const dpr = Math.min(dprRaw, 1.5);
-        canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-
-        // Adaptive particle count: fewer on smaller/slow devices or Save-Data
-        const area = Math.max(1, w*h);
-        const base = Math.min(48, Math.round(area/60000));
-        const N = saveData ? Math.max(10, Math.round(base*0.5)) : base;
-
-        const dots = Array.from({length:N}, ()=>({
-          x: Math.random()*w,
-          y: Math.random()*h,
-          r: Math.random()*1.3 + .6, // slightly smaller for perf
-          vx: (Math.random()-.5)*0.1,
-          vy: (Math.random()-.5)*0.1,
-          a: Math.random()*Math.PI*2
-        }));
-
-        function tick(){
-          ctx.clearRect(0,0,w,h);
-          for(const p of dots){
-            p.x+=p.vx; p.y+=p.vy; p.a+=0.01;
-            if(p.x<-5) p.x=w+5; if(p.x>w+5) p.x=-5;
-            if(p.y<-5) p.y=h+5; if(p.y>h+5) p.y=-5;
-            const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);
-            g.addColorStop(0, `rgba(255,215,0,${0.7 + 0.3*Math.sin(p.a)})`);
-            g.addColorStop(1, 'rgba(255,215,0,0)');
-            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*3,0,6.283); ctx.fill();
-          }
-          req = requestAnimationFrame(tick);
-        }
-        req = requestAnimationFrame(tick);
-
-        // Pause when tab hidden
-        document.addEventListener('visibilitychange', ()=>{
-          if (document.hidden && req){ cancelAnimationFrame(req); req = null; }
-          else if (!document.hidden && !req){ req = requestAnimationFrame(tick); }
-        });
-
-        // Throttled resize
-        let t; window.addEventListener('resize', ()=>{
-          clearTimeout(t);
-          t = setTimeout(()=>{
-            w = canvas.clientWidth; h = canvas.clientHeight;
-            canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-          }, 120);
-        }, {passive:true});
-      };
-
-      const heroObs = new IntersectionObserver((entries)=>{
-        if (entries[0].isIntersecting){
-          // kick to idle so it never blocks first paint
-          (window.requestIdleCallback || window.setTimeout)(startParticles, 1);
-          heroObs.disconnect();
-        }
-      }, {threshold:.1});
-      heroObs.observe(qs('header#top'));
-    })();
-
-    // Micro tracking (replace with real analytics)
-    qsa('[data-track]').forEach(el=> el.addEventListener('click', ()=> console.log('click', el.dataset.track)));
+    // Trim extras on low devices
+    if(!HEAVY_OK || narrow){
+      // Kill shimmer for absolute jank-free text
+      qsa('.shimmer').forEach(el=> el.classList.remove('shimmer'));
+      // Lighter borders to reduce overdraw
+      qsa('.card, .price-card, .slider, .cta').forEach(el=> el.style.borderColor = 'rgba(255,215,0,.12)');
+    }
   </script>
 </body>
 </html>
-
