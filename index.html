@@ -6,10 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="The Treasuretto Vault — tools, playbooks & AI systems to resell like a pro. Start a free 2-day trial." />
   <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  <link rel="dns-prefetch" href="//fonts.googleapis.com">
+  <link rel="dns-prefetch" href="//fonts.gstatic.com">
   <meta name="theme-color" content="#0a0a0f" />
   <title>The Treasuretto Vault — Unlock The Vault</title>
 
-  <!-- Tailwind (CDN) -->
+  <!-- Tailwind (CDN for now; see notes at bottom for compiled production CSS) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -52,15 +55,18 @@
     }
     @keyframes shimmer { to { transform: skewX(-20deg) translateX(120%); } }
 
-    /* Simple reveal effect */
+    /* Reveal */
     .reveal { opacity:0; transform:translateY(12px); transition:opacity .6s ease, transform .6s ease; }
     .reveal.in { opacity:1; transform:none; }
 
-    /* Testimonial slides */
+    /* Slides */
     .slide { opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s; }
     .slide.active { opacity:1; transform:none; }
 
-    /* Prefer reduced motion disables shimmer & particles via JS, but keep CSS guard too */
+    /* Render fast: skip offscreen work */
+    .cv { content-visibility: auto; contain-intrinsic-size: 1px 1000px; }
+
+    /* Motion safety */
     @media (prefers-reduced-motion: reduce) {
       .shimmer::after { display:none; }
       .reveal { transition:none; }
@@ -69,12 +75,12 @@
   </style>
 </head>
 <body class="bg-bg text-white font-inter bg-vault-grad overflow-x-hidden">
-  <!-- Velvet micro-texture overlay (pure SVG, tiny) -->
+  <!-- Velvet micro-texture overlay (tiny SVG) -->
   <div class="fixed inset-0 pointer-events-none opacity-5 mix-blend-soft-light"
        style="background-image:url('data:image/svg+xml;utf8,<?xml version=&quot;1.0&quot;?><svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22400%22><filter id=%22f%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/><feColorMatrix type=%22saturate%22 values=%220%22/><feComponentTransfer><feFuncA type=%22table%22 tableValues=%220 0 .5 0%22/></feComponentTransfer></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23f)%22 fill=%22%238B0000%22/></svg>'); background-size:400px 400px;"></div>
 
   <!-- ================== NAV ================== -->
-  <nav id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+  <nav id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 will-change-transform">
     <div class="mx-auto w-[92vw] max-w-[1200px]">
       <div class="flex items-center justify-between gap-4 py-3">
         <!-- Brand -->
@@ -105,7 +111,7 @@
     </div>
 
     <!-- Mobile drawer -->
-    <div id="drawer" class="pointer-events-none fixed inset-x-0 top-[56px] z-40 max-h-0 overflow-hidden border-t border-yellow-300/10 bg-[rgba(10,10,15,.96)] backdrop-blur-md transition-[max-height] duration-300 md:hidden">
+    <div id="drawer" class="pointer-events-none fixed inset-x-0 top-[56px] z-40 max-h-0 overflow-hidden border-t border-yellow-300/10 bg-[rgba(10,10,15,.96)] backdrop-blur-md transition-[max-height] duration-300 md:hidden will-change-auto">
       <div class="mx-auto w-[92vw] max-w-[1200px] py-2">
         <div class="flex flex-col">
           <a href="#features" class="nav-item">Features</a>
@@ -125,7 +131,7 @@
   <!-- ================== HERO ================== -->
   <header id="top" class="relative grid min-h-[100svh] place-items-center">
     <!-- Particles -->
-    <canvas id="particles" class="absolute inset-0 z-0 opacity-35"></canvas>
+    <canvas id="particles" class="absolute inset-0 z-0 opacity-35 will-change-transform"></canvas>
     <!-- Gold/velvet vignette -->
     <div class="absolute inset-0 z-0 bg-[radial-gradient(1000px_600px_at_70%_-10%,rgba(255,215,0,.12),transparent_60%),radial-gradient(900px_700px_at_10%_110%,rgba(139,0,0,.22),transparent_60%)]"></div>
 
@@ -157,7 +163,7 @@
 
   <main>
     <!-- ================== FEATURES ================== -->
-    <section id="features" class="reveal py-16">
+    <section id="features" class="reveal cv py-16">
       <div class="mx-auto w-[92vw] max-w-[1200px]">
         <div class="mb-6 flex items-end justify-between gap-4">
           <h2 class="font-cinzel text-[26px] sm:text-[32px]">Vault Modules</h2>
@@ -165,38 +171,38 @@
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- Card -->
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+          <!-- 6 feature cards -->
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
             <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-truck-line"></i> Essential</span>
             <h3 class="mt-2 text-[18px] font-semibold">Shipping Cheat Sheet</h3>
             <p class="mt-1 text-sm text-zinc-300">Carrier comparisons, zones, and hacks that save you thousands per year, domestic & international.</p>
           </article>
 
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
             <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-yellow-300/15 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-camera-3-line"></i> Pro Tool</span>
             <h3 class="mt-2 text-[18px] font-semibold">Photography + Styling Vault</h3>
             <p class="mt-1 text-sm text-zinc-300">Lighting setups and styling frameworks that make your items sell 3× faster.</p>
           </article>
 
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
             <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-search-eye-line"></i> Exclusive</span>
             <h3 class="mt-2 text-[18px] font-semibold">Fake Check Reference Center</h3>
             <p class="mt-1 text-sm text-zinc-300">Side-by-side tells, tags, and materials library for quick authentication.</p>
           </article>
 
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
             <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-flashlight-line"></i> Weekly</span>
             <h3 class="mt-2 text-[18px] font-semibold">Weekly Trends + Drops</h3>
             <p class="mt-1 text-sm text-zinc-300">Real-time signals of what’s moving so you source smarter and list faster.</p>
           </article>
 
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
             <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-file-edit-line"></i> Templates</span>
             <h3 class="mt-2 text-[18px] font-semibold">Listing Templates Library</h3>
             <p class="mt-1 text-sm text-zinc-300">High-converting, platform-specific templates with proven copy blocks.</p>
           </article>
 
-          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition">
+          <article class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)] hover:-translate-y-1 hover:border-yellow-300/35 hover:shadow-[0_14px_40px_rgba(255,215,0,.12)] transition will-change-transform">
             <span class="inline-flex items-center gap-2 rounded-full border border-yellow-300/20 bg-velvet/30 px-3 py-1 text-[12px] text-yellow-50"><i class="ri-compass-3-line"></i> Sourcing</span>
             <h3 class="mt-2 text-[18px] font-semibold">Ultimate Sourcing Vault</h3>
             <p class="mt-1 text-sm text-zinc-300">Decision trees and negotiating scripts for bins, rag houses, and wholesale.</p>
@@ -206,7 +212,7 @@
     </section>
 
     <!-- ================== PRICING + TESTIMONIALS ================== -->
-    <section id="pricing" class="reveal py-16">
+    <section id="pricing" class="reveal cv py-16">
       <div class="mx-auto grid w-[92vw] max-w-[1200px] gap-5 lg:grid-cols-[1.2fr_.8fr]">
         <!-- Pricing Card -->
         <div class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/10 to-velvet/10 p-6 shadow-[0_18px_60px_rgba(0,0,0,.45)]">
@@ -237,7 +243,7 @@
           </div>
         </div>
 
-        <!-- Testimonials Slider -->
+        <!-- Testimonials Slider (lazy-start) -->
         <div id="testimonials" class="rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-6">
           <div class="slide active">
             <div class="text-gold text-lg tracking-wider">★★★★★</div>
@@ -264,7 +270,7 @@
     </section>
 
     <!-- ================== AI TOOLS ================== -->
-    <section id="ai" class="reveal py-16">
+    <section id="ai" class="reveal cv py-16">
       <div class="mx-auto w-[92vw] max-w-[1200px]">
         <div class="mb-6 flex items-end justify-between">
           <h2 class="font-cinzel text-[26px] sm:text-[32px]">Built-In AI Tools</h2>
@@ -272,7 +278,6 @@
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          <!-- tool -->
           <div class="flex items-start gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-gold/5 to-velvet/5 p-5 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
             <i class="ri-lightbulb-flash-line text-2xl text-gold"></i>
             <div><h4 class="text-[16px] font-semibold">Title Genius</h4><p class="text-sm text-zinc-300">SEO titles tuned to buyer intent across platforms.</p></div>
@@ -302,7 +307,7 @@
     </section>
 
     <!-- ================== AFFILIATE CTA ================== -->
-    <section id="affiliates" class="reveal py-16">
+    <section id="affiliates" class="reveal cv py-16">
       <div class="mx-auto w-[92vw] max-w-[1200px]">
         <div class="grid gap-3 rounded-2xl border border-yellow-300/20 bg-gradient-to-b from-velvet/20 to-velvet/10 p-6 shadow-[0_10px_30px_rgba(0,0,0,.35)]">
           <h2 class="font-cinzel text-[26px] sm:text-[32px] m-0">Affiliate Program</h2>
@@ -315,7 +320,7 @@
     </section>
 
     <!-- ================== FINAL CTA ================== -->
-    <section id="cta-final" class="reveal py-16">
+    <section id="cta-final" class="reveal cv py-16">
       <div class="mx-auto w-[92vw] max-w-[1200px]">
         <div class="text-center rounded-2xl border border-yellow-300/25 bg-gradient-to-b from-gold/10 to-velvet/20 p-10 shadow-[0_20px_70px_rgba(255,215,0,.10)]">
           <h2 class="font-cinzel text-[26px] sm:text-[32px] mb-2">Unlock The Vault Now</h2>
@@ -349,9 +354,11 @@
 
   <!-- ================== SCRIPTS ================== -->
   <script>
-    // Utilities
+    // Utils
     const qs = s => document.querySelector(s);
     const qsa = s => Array.from(document.querySelectorAll(s));
+    const conn = navigator.connection || navigator.webkitConnection || navigator.mozConnection;
+    const saveData = !!(conn && conn.saveData);
 
     // Year
     qs('#year').textContent = new Date().getFullYear();
@@ -431,7 +438,12 @@
       drawer.style.pointerEvents = open ? 'auto' : 'none';
     }
     burger?.addEventListener('click', ()=> setDrawer(!drawerOpen));
-    window.addEventListener('resize', ()=> { if (innerWidth >= 768 && drawerOpen) setDrawer(false); }, {passive:true});
+    // Throttled resize
+    let rz; window.addEventListener('resize', ()=>{
+      clearTimeout(rz); rz = setTimeout(()=> {
+        if (innerWidth >= 768 && drawerOpen) setDrawer(false);
+      }, 120);
+    }, {passive:true});
 
     // ===== Intersection reveal =====
     const io = new IntersectionObserver((entries)=>{
@@ -441,62 +453,103 @@
     }, {threshold:.12});
     qsa('.reveal').forEach(el=>io.observe(el));
 
-    // ===== Testimonials slider =====
-    (function slider(){
+    // ===== Testimonials slider (lazy start when visible) =====
+    (function sliderLazy(){
+      const box = qs('#testimonials');
+      if(!box) return;
       const slides = qsa('#testimonials .slide');
-      if(!slides.length) return;
-      let i = 0;
-      setInterval(()=>{
+      let started = false, i = 0, id = null;
+      const rot = () => {
         slides[i].classList.remove('active');
         i = (i+1) % slides.length;
         slides[i].classList.add('active');
-      }, 4200);
+      };
+      const obs = new IntersectionObserver((entries)=>{
+        if (entries[0].isIntersecting && !started){
+          started = true;
+          id = setInterval(rot, 4200);
+          obs.disconnect();
+        }
+      }, {threshold:.2});
+      obs.observe(box);
+      document.addEventListener('visibilitychange', ()=>{
+        if (!started) return;
+        if (document.hidden && id){ clearInterval(id); id = null; }
+        else if (!document.hidden && !id){ id = setInterval(rot, 4200); }
+      });
     })();
 
-    // ===== Lightweight gold particle effect =====
+    // ===== Lightweight gold particles (ultra-lean + adaptive) =====
     (function particles(){
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const canvas = qs('#particles');
       if(!canvas || reduce) return;
-      const ctx = canvas.getContext('2d', {alpha:true});
-      let w = canvas.width = innerWidth;
-      let h = canvas.height = innerHeight;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = w*dpr; canvas.height = h*dpr; ctx.scale(dpr,dpr);
 
-      const N = Math.min(48, Math.round(w*h/60000));
-      const dots = Array.from({length:N}, ()=>({
-        x: Math.random()*w,
-        y: Math.random()*h,
-        r: Math.random()*1.6 + .5,
-        vx: (Math.random()-.5)*0.12,
-        vy: (Math.random()-.5)*0.12,
-        a: Math.random()*Math.PI*2
-      }));
+      // Only start when hero is actually in view, then keep running
+      let started = false, req = null;
+      const startParticles = () => {
+        if (started) return; started = true;
 
-      function tick(){
-        ctx.clearRect(0,0,w,h);
-        for(const p of dots){
-          p.x+=p.vx; p.y+=p.vy; p.a+=0.01;
-          if(p.x<-5) p.x=w+5; if(p.x>w+5) p.x=-5;
-          if(p.y<-5) p.y=h+5; if(p.y>h+5) p.y=-5;
+        const ctx = canvas.getContext('2d', {alpha:true});
+        let w = canvas.clientWidth, h = canvas.clientHeight;
+        const dprRaw = (window.devicePixelRatio || 1);
+        // Cap DPR for battery/thermal (esp. iPhone Pros) and low-end Androids
+        const dpr = Math.min(dprRaw, 1.5);
+        canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
 
-          ctx.save(); ctx.translate(p.x,p.y);
-          const g = ctx.createRadialGradient(0,0,0, 0,0, p.r*3);
-          g.addColorStop(0, `rgba(255,215,0,${0.75 + 0.25*Math.sin(p.a)})`);
-          g.addColorStop(1, 'rgba(255,215,0,0)');
-          ctx.fillStyle = g;
-          ctx.beginPath(); ctx.arc(0,0,p.r*3,0,Math.PI*2); ctx.fill();
-          ctx.restore();
+        // Adaptive particle count: fewer on smaller/slow devices or Save-Data
+        const area = Math.max(1, w*h);
+        const base = Math.min(48, Math.round(area/60000));
+        const N = saveData ? Math.max(10, Math.round(base*0.5)) : base;
+
+        const dots = Array.from({length:N}, ()=>({
+          x: Math.random()*w,
+          y: Math.random()*h,
+          r: Math.random()*1.3 + .6, // slightly smaller for perf
+          vx: (Math.random()-.5)*0.1,
+          vy: (Math.random()-.5)*0.1,
+          a: Math.random()*Math.PI*2
+        }));
+
+        function tick(){
+          ctx.clearRect(0,0,w,h);
+          for(const p of dots){
+            p.x+=p.vx; p.y+=p.vy; p.a+=0.01;
+            if(p.x<-5) p.x=w+5; if(p.x>w+5) p.x=-5;
+            if(p.y<-5) p.y=h+5; if(p.y>h+5) p.y=-5;
+            const g = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*3);
+            g.addColorStop(0, `rgba(255,215,0,${0.7 + 0.3*Math.sin(p.a)})`);
+            g.addColorStop(1, 'rgba(255,215,0,0)');
+            ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*3,0,6.283); ctx.fill();
+          }
+          req = requestAnimationFrame(tick);
         }
         req = requestAnimationFrame(tick);
-      }
-      let req = requestAnimationFrame(tick);
 
-      addEventListener('resize', ()=>{
-        w = innerWidth; h = innerHeight;
-        canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
-      }, {passive:true});
+        // Pause when tab hidden
+        document.addEventListener('visibilitychange', ()=>{
+          if (document.hidden && req){ cancelAnimationFrame(req); req = null; }
+          else if (!document.hidden && !req){ req = requestAnimationFrame(tick); }
+        });
+
+        // Throttled resize
+        let t; window.addEventListener('resize', ()=>{
+          clearTimeout(t);
+          t = setTimeout(()=>{
+            w = canvas.clientWidth; h = canvas.clientHeight;
+            canvas.width = w*dpr; canvas.height = h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+          }, 120);
+        }, {passive:true});
+      };
+
+      const heroObs = new IntersectionObserver((entries)=>{
+        if (entries[0].isIntersecting){
+          // kick to idle so it never blocks first paint
+          (window.requestIdleCallback || window.setTimeout)(startParticles, 1);
+          heroObs.disconnect();
+        }
+      }, {threshold:.1});
+      heroObs.observe(qs('header#top'));
     })();
 
     // Micro tracking (replace with real analytics)
@@ -504,3 +557,4 @@
   </script>
 </body>
 </html>
+
